@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Calendar AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+<aside>
+<h2>✳ Social Calendar <em>AI</em></h2>
+<p class="eyebrow">WORKSPACE</p>
+<nav><button data-page="planner" class="active">▦ Content planner</button><button data-page="saved">♡ Saved posts</button><button data-page="history">◷ History</button></nav>
+<p class="powered">✳ Powered by Google Gemini</p>
+</aside>
+<main>
+<header><span class="eyebrow">YOUR CREATIVE STUDIO</span><h1>Social Calendar AI</h1><p>Plan meaningful content, one day at a time.</p></header>
+<section id="planner" class="page">
+<div class="hero"><span>✳ AI CONTENT STUDIO</span><h2>Plan smarter.<br>Post with purpose.</h2><p>Build a complete social media content calendar in seconds.</p></div>
+<form id="form" class="panel">
+<h2>Create your calendar</h2>
+<label>Content niche<input id="niche" maxlength="120" required placeholder="e.g. Sustainable fashion"></label>
+<div class="fields">
+<label>Platform<select id="platform"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>YouTube</option><option>X</option></select></label>
+<label>Tone<select id="tone"><option>Creative</option><option>Professional</option><option>Casual</option><option>Informative</option></select></label>
+<label>Duration<select id="days"><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select></label>
+<label>Start date<input type="date" id="start" required></label>
+</div>
+<div class="actions"><button id="generate" type="submit">✳ Generate calendar</button><button id="regen" type="button" class="secondary" hidden>↻ Regenerate</button></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="results" hidden><div class="toolbar"><h2>Your content calendar</h2><button id="download" class="secondary">↓ Export CSV</button></div><div id="calendar" class="calendar"></div><div id="posts" class="cards"></div></section>
+</section>
+<section id="saved" class="page" hidden><h2>Saved posts</h2><div id="savedPosts" class="cards"></div></section>
+<section id="history" class="page" hidden><div class="toolbar"><h2>Calendar history</h2><button id="clear" class="secondary">Clear history</button></div><div id="historyList"></div></section>
+<footer>Social Calendar AI · Open Innovation Project · Suggested schedules, not automatic publishing</footer>
+</main>
+</body>
+</html>
