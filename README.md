@@ -1,15 +1,76 @@
-# Social Calendar AI
-Open this folder in VS Code. In PowerShell run:
+# 📅 Social Calendar AI
 
-    python -m venv .venv
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install -r requirements.txt
-    Copy-Item .env.example .env
+Social Calendar AI is an AI-powered web application that generates social media content calendars using Qwen AI and Ollama.
 
-Open .env and enter your own Gemini API key. The default model is the one previously used in TopicGenerator AI; change it if unavailable. Then run:
+## ✨ Features
 
-    python app.py
+- AI-powered content calendar generation
+- 7-day, 15-day and 30-day calendars
+- Multiple social media platforms
+- Automatic captions and hashtags
+- Suggested posting times
+- Regenerate calendars
+- Saved posts and history
+- Supabase database integration
 
-Open http://127.0.0.1:5000. Stop other Flask apps on port 5000 first.
-Generate a calendar, regenerate, save posts, view history and export CSV. Posting times are AI suggestions, not verified analytics. No automatic publishing. Regeneration requests previous titles be avoided, but duplicates are possible. Favorites and history are stored in your browser. Never commit .env. Flask debug mode is for local development only.
+## 🛠️ Technologies Used
+
+- Frontend: HTML, CSS, JavaScript
+- Backend: Python, Flask
+- AI Model: Qwen 2.5 1.5B
+- AI Provider: Ollama
+- Database: Supabase
+- API Testing: Postman
+
+## 📁 Project Structure
+
+```
+SocialCalendar-AI/
+├── static/
+├── templates/
+├── app.py
+├── ai_generator.py
+├── database.py
+├── schema.sql
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation
+
+```
+pip install -r requirements.txt
+ollama pull qwen2.5:1.5b
+```
+
+## 🗄️ Database Configuration
+
+Execute `schema.sql` in Supabase and enable anonymous sign-ins.
+
+Create a `.env` file:
+
+```
+SUPABASE_URL=your_project_url
+SUPABASE_KEY=your_publishable_key
+```
+
+Do not upload `.env` to GitHub.
+
+## ▶️ Run the Project
+
+Start Ollama and run:
+
+```
+python app.py
+```
+
+Open: http://127.0.0.1:5001
+
+## 🔄 Workflow
+
+User Input → Flask → Qwen AI → Supabase → Calendar Output
+
+## 🎯 Conclusion
+
+Social Calendar AI simplifies social media content planning using artificial intelligence and cloud database storage.
